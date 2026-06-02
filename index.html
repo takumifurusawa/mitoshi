@@ -183,6 +183,25 @@
   .confetti i{position:absolute;top:-12px;width:11px;height:16px;border-radius:2px;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 
+  /* footer credit */
+  .footer{flex:none;text-align:center;color:var(--muted);font-size:clamp(10px,.95vw,13px);
+    font-weight:500;line-height:1.5;padding:8px 6px 2px;opacity:.7}
+  .footer-link{appearance:none;background:none;border:none;color:var(--muted);font-family:inherit;
+    font-size:inherit;text-decoration:underline;cursor:pointer;padding:0;opacity:.9}
+  .footer-link:hover{color:var(--text)}
+
+  /* info modal */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+    background:rgba(6,8,20,.66);backdrop-filter:blur(5px);padding:24px}
+  .modal-card{background:#161b2e;border:1px solid var(--line);border-radius:22px;max-width:560px;width:100%;
+    padding:clamp(22px,3vw,40px);box-shadow:var(--shadow);text-align:center}
+  .modal-card h3{font-size:clamp(20px,2.1vw,30px);font-weight:900;margin-bottom:18px}
+  .modal-card .cr{font-size:clamp(16px,1.7vw,22px);font-weight:800;line-height:1.5}
+  .modal-card .meta{color:var(--muted);font-weight:700;font-size:clamp(13px,1.25vw,17px);margin-top:8px}
+  .modal-card .lic{color:var(--text);opacity:.85;font-size:clamp(14px,1.4vw,18px);line-height:1.9;
+    margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);text-align:left}
+  .modal-card button{margin-top:22px}
+
   .hidden{display:none!important}
   @media (prefers-reduced-motion:reduce){.blob,.title .dot{animation:none}}
 </style>
@@ -198,6 +217,7 @@
     <div class="clock" id="clock">--:--</div>
     <div class="topbtns">
       <button class="ico" id="fsBtn">⛶ 全画面</button>
+      <button class="ico" id="infoBtn">ⓘ 情報</button>
       <button class="ico" id="modeBtn">⚙ 設定</button>
     </div>
   </div>
@@ -254,11 +274,26 @@
       ・開始予定時刻を入れると、流れ一覧に各活動の予定時刻（例 9:00〜9:10）が表示されます。
     </div>
   </div>
+
+  <!-- 著作・クレジット（常時表示） -->
+  <div class="footer">© 2026 古澤拓実（和歌山市立伏虎義務教育学校）　ver 1.0　<button class="footer-link" id="infoBtn2">利用条件</button></div>
 </div>
 
 <datalist id="whoList">
   <option value="個人"><option value="ペア"><option value="グループ"><option value="全体"><option value="先生と"><option value="班で">
 </datalist>
+
+<!-- 情報・ライセンス -->
+<div id="infoModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>このアプリについて</h3>
+    <p class="cr">© 2026 古澤拓実<br>（和歌山市立伏虎義務教育学校）</p>
+    <p class="meta">制作日：2026年6月2日　／　バージョン：1.0</p>
+    <p class="lic">出典を明記すれば、教育目的での利用・複製は自由です。<br>
+      商用利用、出典を伏せた再配布、無断改変版の公開は禁じます。</p>
+    <button class="ctrl primary" id="infoClose">閉じる</button>
+  </div>
+</div>
 
 <script>
 /* ============ data ============ */
@@ -518,6 +553,13 @@ $('nextBtn').onclick=nextManual;
 document.querySelectorAll('.ctrl.ext').forEach(b=>b.onclick=()=>extend((+b.dataset.min)*60));
 $('resetBtn').onclick=reset;
 $('muteBtn').onclick=()=>{rt.muted=!rt.muted;$('muteBtn').textContent=rt.muted?'🔕 音 OFF':'🔔 音 ON';};
+const infoModal=$('infoModal');
+const openInfo=()=>infoModal.classList.remove('hidden');
+const closeInfo=()=>infoModal.classList.add('hidden');
+$('infoBtn').onclick=openInfo;
+$('infoBtn2').onclick=openInfo;
+$('infoClose').onclick=closeInfo;
+infoModal.onclick=e=>{if(e.target===infoModal)closeInfo();};
 $('fsBtn').onclick=()=>{
   if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
   else document.exitFullscreen?.();
